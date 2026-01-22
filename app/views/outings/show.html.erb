@@ -1,0 +1,61 @@
+<% content_for :title, "おでかけ詳細" %>
+
+<div class="card">
+  <div class="show-header">
+    <div class="card-date"><%= @outing.date&.strftime("%Y年%m月%d日") || "日付未設定" %></div>
+    <div class="show-value large"><%= @outing.place.presence || "場所未設定" %></div>
+    <% if @outing.kimono_type.present? %>
+      <span class="card-kimono" style="margin-top: 8px;"><%= @outing.kimono_type %></span>
+    <% end %>
+  </div>
+
+  <% if @outing.dressing_time.present? || @outing.mobility.present? %>
+    <div class="card-details">
+      <% if @outing.dressing_time.present? %>
+        <div class="detail-item">
+          <span class="detail-label">着付け時間</span>
+          <span class="detail-value"><%= @outing.dressing_time %>分</span>
+        </div>
+      <% end %>
+      <% if @outing.mobility.present? %>
+        <div class="detail-item">
+          <span class="detail-label">動きやすさ</span>
+          <span class="detail-value">
+            <% @outing.mobility.times do %>★<% end %><% (5 - @outing.mobility).times do %>☆<% end %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @outing.reaction.present? %>
+    <div class="show-field" style="margin-top: 20px;">
+      <div class="show-label">周りの反応</div>
+      <div class="text-block"><%= @outing.reaction %></div>
+    </div>
+  <% end %>
+
+  <% if @outing.memo.present? %>
+    <div class="show-field">
+      <div class="show-label">メモ</div>
+      <div class="text-block"><%= @outing.memo %></div>
+    </div>
+  <% end %>
+
+  <% if @outing.photos.attached? %>
+    <div class="show-field" style="margin-top: 20px;">
+      <div class="show-label">写真（<%= @outing.photos.count %>枚）</div>
+      <div class="photo-gallery">
+        <% @outing.photos.each do |photo| %>
+          <%= image_tag photo %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= link_to "編集", edit_outing_path(@outing), class: "btn btn-secondary" %>
+    <%= button_to "削除", @outing, method: :delete, class: "btn btn-danger",
+        data: { turbo_confirm: "本当に削除しますか？" } %>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<% if logged_in? %>
+  <% if kimono_log.liked_by?(current_user) %>
+    <%= button_to kimono_log_like_path(kimono_log), method: :delete, class: "btn btn-unlike" do %>
+      LGTM <span class="likes-count"><%= kimono_log.likes_count %></span>
+    <% end %>
+  <% else %>
+    <%= button_to kimono_log_like_path(kimono_log), method: :post, class: "btn btn-like" do %>
+      LGTM <span class="likes-count"><%= kimono_log.likes_count %></span>
+    <% end %>
+  <% end %>
+<% else %>
+  <span class="btn btn-like" style="opacity: 0.6; cursor: default;">
+    LGTM <span class="likes-count"><%= kimono_log.likes_count %></span>
+  </span>
+<% end %>

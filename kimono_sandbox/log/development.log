@@ -1,0 +1,73 @@
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='KimonoSandbox'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-01-17 02:13:56.816513', '2026-01-17 02:13:56.816517') RETURNING "key" /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='KimonoSandbox'*/[0m
+Migrating to CreateUsers (20260117021252)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='KimonoSandbox'*/[0m
+  [1m[35m (1.8ms)[0m  [1m[35mCREATE TABLE "users" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "email" varchar, "password_digest" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='KimonoSandbox'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260117021252') RETURNING "version" /*application='KimonoSandbox'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='KimonoSandbox'*/[0m
+Migrating to CreateKimonoLogs (20260117021301)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='KimonoSandbox'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE TABLE "kimono_logs" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "title" varchar, "content" text, "kimono_type" varchar, "mobility" integer, "reactions" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_19d90c2b18"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='KimonoSandbox'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_kimono_logs_on_user_id" ON "kimono_logs" ("user_id") /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260117021301') RETURNING "version" /*application='KimonoSandbox'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='KimonoSandbox'*/[0m
+Migrating to CreateLikes (20260117021308)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='KimonoSandbox'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "likes" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "kimono_log_id" integer NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_1e09b5dabf"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+, CONSTRAINT "fk_rails_2e0647d412"
+FOREIGN KEY ("kimono_log_id")
+  REFERENCES "kimono_logs" ("id")
+) /*application='KimonoSandbox'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_likes_on_user_id" ON "likes" ("user_id") /*application='KimonoSandbox'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_likes_on_kimono_log_id" ON "likes" ("kimono_log_id") /*application='KimonoSandbox'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_likes_on_user_id_and_kimono_log_id" ON "likes" ("user_id", "kimono_log_id") /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260117021308') RETURNING "version" /*application='KimonoSandbox'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='KimonoSandbox'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-01-17 02:21:26 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='KimonoSandbox'*/[0m
+Processing by KimonoLogsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering kimono_logs/index.html.erb within layouts/application
+  [1m[36mKimonoLog Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "kimono_logs" LIMIT 1 /*action='index',application='KimonoSandbox',controller='kimono_logs'*/[0m
+  ↳ app/views/kimono_logs/index.html.erb:7
+  Rendered kimono_logs/index.html.erb within layouts/application (Duration: 8.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 24.8ms | GC: 0.0ms)
+Completed 200 OK in 270ms (Views: 40.2ms | ActiveRecord: 3.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-17 02:24:14 +0000
+Processing by KimonoLogsController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering kimono_logs/index.html.erb within layouts/application
+  [1m[36mKimonoLog Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "kimono_logs" LIMIT 1 /*action='index',application='KimonoSandbox',controller='kimono_logs'*/[0m
+  ↳ app/views/kimono_logs/index.html.erb:7
+  Rendered kimono_logs/index.html.erb within layouts/application (Duration: 1.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.4ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 2.8ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 58.188.35.164 at 2026-01-17 02:31:09 +0000
+Cannot render console from 58.188.35.164! Allowed networks: 127.0.0.0/127.255.255.255, ::1
+Processing by KimonoLogsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering kimono_logs/index.html.erb within layouts/application
+  [1m[36mKimonoLog Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "kimono_logs" LIMIT 1 /*action='index',application='KimonoSandbox',controller='kimono_logs'*/[0m
+  ↳ app/views/kimono_logs/index.html.erb:7
+  Rendered kimono_logs/index.html.erb within layouts/application (Duration: 2.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.1ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 2.8ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='KimonoSandbox'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='KimonoSandbox'*/[0m

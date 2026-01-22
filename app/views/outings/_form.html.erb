@@ -1,0 +1,80 @@
+<%= form_with(model: outing, class: "card") do |form| %>
+  <% if outing.errors.any? %>
+    <div class="alert alert-error">
+      <strong><%= outing.errors.count %>件のエラーがあります：</strong>
+      <ul style="margin-top: 8px; padding-left: 20px;">
+        <% outing.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :date, "日付", class: "form-label" %>
+    <%= form.date_field :date, class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :place, "場所", class: "form-label" %>
+    <%= form.text_field :place, class: "form-input", placeholder: "例：京都、浅草、結婚式場" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :kimono_type, "着物の種類", class: "form-label" %>
+    <%= form.text_field :kimono_type, class: "form-input", placeholder: "例：小紋、訪問着、振袖、浴衣" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :dressing_time, "着付け時間（分）", class: "form-label" %>
+    <%= form.number_field :dressing_time, class: "form-input", min: 1, placeholder: "例：30" %>
+    <div class="form-hint">着付けにかかった時間を分単位で入力</div>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :mobility, "動きやすさ", class: "form-label" %>
+    <%= form.select :mobility,
+        [["☆☆☆☆☆ 未評価", nil],
+         ["★☆☆☆☆ とても動きにくい", 1],
+         ["★★☆☆☆ 動きにくい", 2],
+         ["★★★☆☆ 普通", 3],
+         ["★★★★☆ 動きやすい", 4],
+         ["★★★★★ とても動きやすい", 5]],
+        {},
+        class: "form-input" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :reaction, "周りの反応", class: "form-label" %>
+    <%= form.text_area :reaction, class: "form-textarea", placeholder: "褒められたこと、聞かれたことなど" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :memo, "メモ", class: "form-label" %>
+    <%= form.text_area :memo, class: "form-textarea", placeholder: "その他気づいたこと、次回への改善点など" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :photos, "写真", class: "form-label" %>
+    <%= form.file_field :photos, multiple: true, accept: "image/*", class: "form-input" %>
+    <div class="form-hint">複数の写真を選択できます（JPEG, PNG）</div>
+
+    <% if outing.photos.attached? %>
+      <div class="photo-preview" style="margin-top: 12px;">
+        <div class="form-hint" style="margin-bottom: 8px;">登録済みの写真：</div>
+        <div class="photo-grid">
+          <% outing.photos.each do |photo| %>
+            <div class="photo-item">
+              <%= image_tag photo, style: "width: 100px; height: 100px; object-fit: cover; border-radius: 8px;" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit outing.persisted? ? "更新する" : "登録する", class: "btn btn-primary" %>
+    <%= link_to "キャンセル", outing.persisted? ? outing : outings_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

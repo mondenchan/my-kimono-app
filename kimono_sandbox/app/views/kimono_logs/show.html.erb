@@ -1,0 +1,50 @@
+<article class="card">
+  <div class="card-header">
+    <h2 class="card-title"><%= @kimono_log.title %></h2>
+    <div class="card-meta">
+      <span><%= @kimono_log.user.name %></span>
+      <span><%= l(@kimono_log.created_at, format: :long) rescue @kimono_log.created_at.strftime("%Y/%m/%d %H:%M") %></span>
+    </div>
+  </div>
+
+  <% if @kimono_log.kimono_type.present? || @kimono_log.mobility.present? || @kimono_log.reactions.present? %>
+    <div class="kimono-info">
+      <% if @kimono_log.kimono_type.present? %>
+        <div class="kimono-info-item">
+          <span class="kimono-info-label">着物の種類:</span>
+          <span><%= @kimono_log.kimono_type %></span>
+        </div>
+      <% end %>
+      <% if @kimono_log.mobility.present? %>
+        <div class="kimono-info-item">
+          <span class="kimono-info-label">動きやすさ:</span>
+          <span class="mobility-stars"><%= "★" * @kimono_log.mobility %><%= "☆" * (5 - @kimono_log.mobility) %></span>
+        </div>
+      <% end %>
+      <% if @kimono_log.reactions.present? %>
+        <div class="kimono-info-item">
+          <span class="kimono-info-label">周囲の反応:</span>
+          <span><%= @kimono_log.reactions %></span>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="card-content markdown-content">
+    <%= markdown(@kimono_log.content) %>
+  </div>
+
+  <div class="card-footer">
+    <div class="like-section" id="<%= dom_id(@kimono_log, :like) %>">
+      <%= render partial: "likes/button", locals: { kimono_log: @kimono_log } %>
+    </div>
+
+    <div class="actions">
+      <% if logged_in? && @kimono_log.user == current_user %>
+        <%= link_to "編集", edit_kimono_log_path(@kimono_log), class: "btn btn-secondary" %>
+        <%= button_to "削除", @kimono_log, method: :delete, class: "btn btn-danger", data: { turbo_confirm: "本当に削除しますか？" } %>
+      <% end %>
+      <%= link_to "一覧に戻る", root_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</article>

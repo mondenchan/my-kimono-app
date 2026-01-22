@@ -1,0 +1,53 @@
+<div class="page-header">
+  <h2>みんなの着物ログ</h2>
+  <p>着物の種類や動きやすさ、周囲の反応を共有しましょう</p>
+</div>
+
+<% if @kimono_logs.empty? %>
+  <div class="card">
+    <p>まだ投稿がありません。最初の着物ログを投稿してみましょう！</p>
+    <% if logged_in? %>
+      <p style="margin-top: 1rem;"><%= link_to "新規投稿する", new_kimono_log_path, class: "btn btn-primary" %></p>
+    <% end %>
+  </div>
+<% else %>
+  <% @kimono_logs.each do |log| %>
+    <article class="card">
+      <div class="card-header">
+        <h3 class="card-title"><%= link_to log.title, log %></h3>
+        <div class="card-meta">
+          <span><%= log.user.name %></span>
+          <span><%= l(log.created_at, format: :long) rescue log.created_at.strftime("%Y/%m/%d %H:%M") %></span>
+        </div>
+      </div>
+
+      <% if log.kimono_type.present? || log.mobility.present? %>
+        <div class="kimono-info">
+          <% if log.kimono_type.present? %>
+            <div class="kimono-info-item">
+              <span class="kimono-info-label">着物の種類:</span>
+              <span><%= log.kimono_type %></span>
+            </div>
+          <% end %>
+          <% if log.mobility.present? %>
+            <div class="kimono-info-item">
+              <span class="kimono-info-label">動きやすさ:</span>
+              <span class="mobility-stars"><%= "★" * log.mobility %><%= "☆" * (5 - log.mobility) %></span>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="card-content">
+        <p><%= truncate(log.content, length: 150) %></p>
+      </div>
+
+      <div class="card-footer">
+        <div class="like-section" id="<%= dom_id(log, :like) %>">
+          <%= render partial: "likes/button", locals: { kimono_log: log } %>
+        </div>
+        <%= link_to "続きを読む", log, class: "btn btn-secondary" %>
+      </div>
+    </article>
+  <% end %>
+<% end %>

@@ -1,0 +1,31 @@
+ja:
+  time:
+    formats:
+      long: "%Y年%m月%d日 %H:%M"
+  date:
+    formats:
+      long: "%Y年%m月%d日"
+  activerecord:
+    models:
+      user: ユーザー
+      kimono_log: 着物ログ
+      like: LGTM
+    attributes:
+      user:
+        name: お名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+      kimono_log:
+        title: タイトル
+        content: 内容
+        kimono_type: 着物の種類
+        mobility: 動きやすさ
+        reactions: 周囲の反応
+    errors:
+      messages:
+        blank: を入力してください
+        taken: はすでに使用されています
+        invalid: は無効です
+        too_short: は%{count}文字以上で入力してください
+        confirmation: が一致しません

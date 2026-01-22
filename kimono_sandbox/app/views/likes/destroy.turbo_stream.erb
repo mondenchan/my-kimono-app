@@ -1,0 +1,5 @@
+<%= turbo_stream.replace dom_id(@kimono_log, :like) do %>
+  <div class="like-section" id="<%= dom_id(@kimono_log, :like) %>">
+    <%= render partial: "likes/button", locals: { kimono_log: @kimono_log } %>
+  </div>
+<% end %>

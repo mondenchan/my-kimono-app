@@ -1,0 +1,48 @@
+<% content_for :title, "おでかけ一覧" %>
+
+<% if @outings.any? %>
+  <div id="outings">
+    <% @outings.each do |outing| %>
+      <%= link_to outing, style: "text-decoration: none; color: inherit;" do %>
+        <div class="card">
+          <div class="card-header">
+            <div style="flex: 1;">
+              <div class="card-date"><%= outing.date&.strftime("%Y年%m月%d日") || "日付未設定" %></div>
+              <div class="card-place"><%= outing.place.presence || "場所未設定" %></div>
+              <% if outing.kimono_type.present? %>
+                <span class="card-kimono" style="margin-top: 8px;"><%= outing.kimono_type %></span>
+              <% end %>
+            </div>
+            <% if outing.photos.attached? %>
+              <%= image_tag outing.photos.first, class: "card-thumbnail" %>
+            <% end %>
+          </div>
+
+          <% if outing.dressing_time.present? || outing.mobility.present? %>
+            <div class="card-details">
+              <% if outing.dressing_time.present? %>
+                <div class="detail-item">
+                  <span class="detail-label">着付け時間</span>
+                  <span class="detail-value"><%= outing.dressing_time %>分</span>
+                </div>
+              <% end %>
+              <% if outing.mobility.present? %>
+                <div class="detail-item">
+                  <span class="detail-label">動きやすさ</span>
+                  <span class="detail-value">
+                    <% outing.mobility.times do %>★<% end %><% (5 - outing.mobility).times do %>☆<% end %>
+                  </span>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <p>まだお出かけ記録がありません</p>
+    <%= link_to "最初の記録を作成する", new_outing_path, class: "btn btn-primary" %>
+  </div>
+<% end %>

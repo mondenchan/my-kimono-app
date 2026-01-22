@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "KimonoSandbox" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="KimonoSandbox">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1 class="logo"><%= link_to "KimonoSandbox", root_path %></h1>
+        <nav class="nav">
+          <% if logged_in? %>
+            <span class="user-name"><%= current_user.name %>さん</span>
+            <%= link_to "新規投稿", new_kimono_log_path, class: "btn btn-primary" %>
+            <%= button_to "ログアウト", logout_path, method: :delete, class: "btn btn-secondary" %>
+          <% else %>
+            <%= link_to "ログイン", login_path, class: "btn btn-secondary" %>
+            <%= link_to "新規登録", signup_path, class: "btn btn-primary" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main container">
+      <% if flash[:notice] %>
+        <div class="flash flash-notice"><%= flash[:notice] %></div>
+      <% end %>
+      <% if flash[:alert] %>
+        <div class="flash flash-alert"><%= flash[:alert] %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>KimonoSandbox - 着物を楽しむ仲間のためのログサービス</p>
+      </div>
+    </footer>
+  </body>
+</html>
